@@ -1,110 +1,143 @@
-# AI Resume Screening System with Tracing
+# AI Resume Screening System with LLM Tracing
 
-## Project Overview
-This project is an AI-powered Resume Screening System built using LangChain and Groq LLM.
+## Overview
 
-It evaluates resumes based on a given job description and provides:
-- Skill extraction
-- Matching analysis
-- Score (0–100)
-- Explanation
+This project implements an AI-powered resume screening pipeline using Large Language Models (LLMs). It evaluates candidate resumes against a job description and generates structured outputs including skill extraction, match analysis, scoring, and explanation.
+
+The system is designed with modular pipelines and integrated tracing using LangSmith for observability and debugging.
 
 ---
 
-## Features
-- Resume vs Job Description comparison
-- Skill extraction using LLM
-- Match percentage calculation
-- Score generation
-- Explainable AI output
-- LangSmith tracing for debugging
+## Key Features
+
+* Automated resume analysis using LLMs
+* Skill extraction and structured parsing
+* Resume–job description matching
+* Candidate scoring (0–100 scale)
+* Explainable output for decision transparency
+* End-to-end pipeline tracing with LangSmith
 
 ---
 
 ## Tech Stack
-- Python
-- LangChain
-- LangSmith
-- Groq (LLM)
-- Jupyter Notebook in VScode
+
+* Python
+* LangChain
+* LangSmith (Tracing & Observability)
+* Groq LLM API
+
+---
+
+## System Architecture
+
+Pipeline Flow:
+
+Resume → Extract → Match → Score → Explain
+
+Each stage is implemented as a modular chain for better maintainability and debugging.
 
 ---
 
 ## Project Structure
-project/
-│── prompts/
-│── chains/
-│── data/
-│── main.ipynb
-│── requirements.txt
 
-
----
-
-## Pipeline Flow
-Resume → Extract → Match → Score → Explain
-
+```text
+resume-screening-ai/
+│
+├── chains/          # Pipeline modules (extract, match, score, explain)
+├── prompts/         # Prompt templates for LLM interactions
+├── data/            # Sample resumes and job description
+├── main.py          # Entry point for pipeline execution
+├── requirements.txt
+└── README.md
+```
 
 ---
 
-## Test Cases
+## Pipeline Stages
 
-| Candidate Type | Score |
-|---------------|------|
-| Strong        | High |
-| Average       | Medium |
-| Weak          | Low |
+1. Extract
+   Parses resume and extracts structured information such as skills, experience, and roles.
+
+2. Match
+   Compares extracted resume data with the job description.
+
+3. Score
+   Generates a quantitative score representing candidate suitability.
+
+4. Explain
+   Produces a human-readable explanation for the assigned score.
+
+---
+
+## Sample Evaluation
+
+| Candidate Type | Expected Outcome |
+| -------------- | ---------------- |
+| Strong         | High Score       |
+| Average        | Moderate Score   |
+| Weak           | Low Score        |
 
 ---
 
 ## LangSmith Tracing
 
-### Pipeline View
-(Add your pipeline screenshot here)
-NSc1.png
+The system integrates LangSmith for step-by-step pipeline tracing.
+
+Add screenshots below:
+
+* Pipeline Overview
+* Extract Stage
+* Match Stage
+* Score Stage
+* Explain Stage
+* Debug Case (Low-scoring candidate)
+
+Example:
+
+```text
+assets/pipeline.png
+assets/extract.png
+```
+
 ---
 
-### 🔹 Extract Step
-(Add extract screenshot)
-Nsc2.png
----
+## Environment Setup
 
-### Match Step
-(Add match screenshot)
-Nsc3.png
----
+Create a `.env` file in the project root:
 
-### Score Step
-(Add score screenshot)
-Nsc4.png
----
-
-### Explain Step
-(Add explain screenshot)
-Nsc5.png
----
-
-### Debug Case
-(Add weak candidate screenshot)
-Nsc6.png
----
-
-## Environment Variables
-
-Create `.env` file:
-
+```env
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_API_KEY=your_langsmith_api_key
 GROQ_API_KEY=your_groq_api_key
-
-
+```
 
 ---
 
-## How to Run
+## Installation & Usage
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
 
-Run notebook:
-main.ipynb
+Run the pipeline:
+
+```bash
+python main.py
+```
+
+---
+
+## Future Enhancements
+
+* Web interface (Streamlit / Flask)
+* Support for PDF and DOCX resume parsing
+* Batch processing of multiple resumes
+* Improved scoring models and evaluation metrics
+
+---
+
+## Author
+
+ Kumar Gaurav
