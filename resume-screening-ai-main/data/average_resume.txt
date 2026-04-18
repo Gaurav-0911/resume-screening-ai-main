@@ -1,3 +1,0 @@
-Skills: Python, SQL
-Experience: 1 year
-Tools: Excel

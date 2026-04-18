@@ -1,3 +1,0 @@
-Skills: HTML, CSS
-Experience: 0 years
-Tools: None

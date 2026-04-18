@@ -1,7 +1,0 @@
-langchain
-langchain-core
-langchain-community
-langsmith
-langchain-groq
-python-dotenv
-groq

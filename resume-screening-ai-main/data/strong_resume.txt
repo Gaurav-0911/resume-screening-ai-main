@@ -1,3 +1,0 @@
-Skills: Python, Machine Learning, SQL, Pandas, Scikit-learn
-Experience: 3 years
-Tools: Jupyter, TensorFlow
